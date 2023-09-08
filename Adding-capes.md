@@ -13,4 +13,6 @@ CapeJS.addCapes(event => {
 });
 ```
 
+The first parameter is your UUID, the second is the cape type.
+
 Do not add the `.png` to the `your_cape_type_name`.
