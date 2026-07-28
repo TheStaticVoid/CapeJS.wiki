@@ -16,3 +16,23 @@ CapeJS.addCapes(event => {
 The first parameter is your UUID, the second is the cape type.
 
 Do not add the `.png` to the `your_cape_type_name`.
+
+## Adding capes from a web-hosted CSV
+If you plan to add / remove from your registered capes frequently, you can use the new `registerFromWeb` method available to the `CapeJS.addCapes` event. 
+
+Here's an example:
+
+`your-client-script.js`
+```
+CapeJS.addCapes(event => {
+    event.registerFromWeb('https://raw.githubusercontent.com/YourName/YourRepo/refs/heads/your-branch/capes.csv');
+});
+```
+`capes.csv`
+```
+Name,UUID,Cape
+YourNameHere,your-uuid-here,capetype-name
+AnotherUser,your-other-uuid-here,capetype-name
+```
+
+Please note that the name column is purely there to keep track of the corresponding username, and is not actually used in the cape registry. Please ensure your file is UTF-8.
